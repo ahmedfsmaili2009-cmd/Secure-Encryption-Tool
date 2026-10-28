@@ -1,0 +1,15 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cryptographic Keys (Crucial: Do not upload actual keys to GitHub)
+*.pem
+private.pem
+public.pem
+
+# Build and Temp files
+build/
+dist/
+*.tmp
+*.spec
