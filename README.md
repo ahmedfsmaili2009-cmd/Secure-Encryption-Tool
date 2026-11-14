@@ -1,26 +1,58 @@
-# Secure Encryption Tool - Hybrid Cryptosystem
+# Secure-Encryption-Tool
 
-## Overview & Primary Purpose
-Secure Encryption Tool is an advanced desktop application that implements a hybrid cryptographic architecture. It is designed to secure individual files and bulk directories using asymmetric key exchange (RSA-2048) combined with symmetric stream encryption (AES-CTR). The application automates key generation, cryptographic export (PEM), secure remote key distribution via the Telegram Bot API, and forensic data wiping.
+Hybrid RSA-2048 (OAEP) and AES-CTR file and folder encryption utility featuring PEM key management, optional Telegram Bot API key dispatch, and plaintext cleanup.
 
-## Core Features
-- **Hybrid Cryptographic Architecture:** Generates 2048-bit RSA key pairs with OAEP padding to encapsulate and protect the symmetric AES keys used for bulk data encryption.
-- **Secure Remote Key Dispatch:** Integrates the Telegram API via HTTP requests to securely dispatch private/public key pairs and passwords to remote endpoints directly from the application.
-- **Forensic Data Shredding:** Enforces a multi-pass secure overwriting algorithm (`secure_wipe`) on original plaintext files post-encryption, effectively neutralizing forensic data recovery attempts.
-- **Batch Processing & GUI:** Built with Tkinter, featuring a responsive UI with real-time logging, progress tracking, and recursive directory traversal for bulk encryption operations.
+**Portfolio & Live Showcase:** [ahmed-smail.me](https://ahmed-smail.me)
 
-## Academic Certification & Technical Alignment
-This project was specifically engineered to serve as the practical implementation of the competencies verified by the **IBM Python for Data Science, AI & Development** certification. It directly reflects the core modules of the curriculum:
+---
 
-- **Data Processing & Binary Handling:** Applying Python's advanced file I/O operations to read, manipulate, and write raw binary data streams (cryptographic chunks), demonstrating the core data processing and manipulation skills taught in the program.
-- **REST API Integration:** Utilizing the `requests` library to interact with the Telegram Bot API, proving the ability to handle HTTP payloads, parse external data, and integrate web services into a Python application.
-- **Modular Python Architecture:** Structuring the application using Object-Oriented Programming (OOP) principles and robust external libraries, validating the professional software development paradigms covered in the certification.
+## Overview
 
-[View IBM Certificate](./Certificates/IBM_Python_Data_Science.pdf)
+`Secure-Encryption-Tool` implements a two-tier hybrid cryptosystem inside a straightforward desktop GUI so non-technical users can protect individual files or nested directories without command-line workflows. Each payload is encrypted with a fresh symmetric key encapsulated under a 2048-bit RSA public key.
 
-## Technology Stack
-- **Language:** Python 3
-- **Cryptography:** `cryptography` library (RSA-2048, AES-CTR, OAEP Padding, SHA-1)
-- **Networking:** `requests` library (Telegram Bot API)
-- **Interface:** Tkinter / TTK
-- **Branding:** Custom application assets (`logo.ico`, `logo.png`)
+---
+
+## Key Features
+
+- **Hybrid RSA + AES Architecture:** Generates 2048-bit RSA key pairs (`rsa`), protects per-payload AES secrets using `OAEP` padding, and encrypts bulk data via `AES-CTR`.
+- **File & Folder Batch Processing:** Encrypts or decrypts single files or traverses entire directory trees recursively from a dual-pane Tkinter GUI.
+- **PEM Key Import / Export:** Generates or imports `.pem` public and private key files directly inside the interface.
+- **Optional Remote Key Dispatch:** Sends generated credentials or keys over HTTPS to a user-configured Telegram chat via `requests`.
+- **Plaintext Overwrite Cleanup:** Applies `secure_wipe` with `os.urandom` passes after encryption completes.
+
+---
+
+## Security & Cryptographic Architecture
+
+1. **Asymmetric Envelope:** RSA-2048 key generation and `OAEP` padding (`cryptography.hazmat.primitives.asymmetric`).
+2. **Bulk Cipher:** Symmetric `AES` in `CTR` mode (`cryptography.hazmat.primitives.ciphers`) for streaming file chunks without block-padding expansion.
+3. **Credential Hygiene:** Generated symmetric material is cleaned from temporary files/buffers after wrapping, and source plaintext files undergo multi-pass overwrite before removal.
+
+---
+
+## Repository Structure
+
+| File | Description |
+| :--- | :--- |
+| `Secure Encryption Tool.py` | Main Tkinter GUI, RSA/AES hybrid engine, PEM manager, and Telegram dispatcher |
+| `requirements.txt` | Python dependencies (`cryptography>=41.0.0`, `requests>=2.31.0`) |
+| `logo.png` / `logo.ico` | Application brand icon assets |
+| `Certificates/IBM_Python_Data_Science.pdf` | Verified IBM Python for Data Science, AI & Development Certificate |
+
+---
+
+## Usage
+
+```bash
+git clone https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool.git
+cd Secure-Encryption-Tool
+pip install -r requirements.txt
+python "Secure Encryption Tool.py"
+```
+
+---
+
+## Academic Verification
+
+- **IBM Python for Data Science, AI & Development:** [View Official Certificate](./Certificates/IBM_Python_Data_Science.pdf)
+- **Full Portfolio Context:** [https://ahmed-smail.me](https://ahmed-smail.me)
