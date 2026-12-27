@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secure-Encryption-Tool — Utilitaire hybride · RSA-2048 &amp; AES-CTR | Ahmed Smaili</title>
-  <meta name="description" content="Interface Python éducative illustrant le chiffrement hybride RSA-2048 OAEP + AES-CTR et la gestion PEM.">
+  <meta name="theme-color" id="meta-theme-color" content="#FAF8F5">
+  <title>Secure-Encryption-Tool — Ahmed Smaili</title>
+  <meta name="description" content="Utilitaire Python éducatif illustrant le chiffrement hybride RSA-2048 OAEP et AES-CTR.">
   <meta name="author" content="Ahmed Smaili">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://ahmed-smail.me/Secure-Encryption-Tool/fr/">
@@ -12,122 +13,224 @@
   <link rel="alternate" hreflang="ar" href="https://ahmed-smail.me/Secure-Encryption-Tool/ar/">
   <link rel="alternate" hreflang="fr" href="https://ahmed-smail.me/Secure-Encryption-Tool/fr/">
   <link rel="alternate" hreflang="x-default" href="https://ahmed-smail.me/Secure-Encryption-Tool/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://ahmed-smail.me/Secure-Encryption-Tool/fr/">
   <meta property="og:title" content="Secure-Encryption-Tool — Ahmed Smaili">
-  <meta property="og:description" content="Interface Python éducative illustrant le chiffrement hybride RSA-2048 OAEP + AES-CTR et la gestion PEM.">
+  <meta property="og:description" content="Utilitaire Python éducatif illustrant le chiffrement hybride RSA-2048 OAEP et AES-CTR.">
   <meta property="og:image" content="https://ahmed-smail.me/Secure-Encryption-Tool/assets/encryption-tool.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Secure-Encryption-Tool — Ahmed Smaili">
-  <meta name="twitter:description" content="Interface Python éducative illustrant le chiffrement hybride RSA-2048 OAEP + AES-CTR et la gestion PEM.">
+  <meta name="twitter:description" content="Utilitaire Python éducatif illustrant le chiffrement hybride RSA-2048 OAEP et AES-CTR.">
   <meta name="twitter:image" content="https://ahmed-smail.me/Secure-Encryption-Tool/assets/encryption-tool.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Naskh+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Secure-Encryption-Tool", "description": "Interface Python éducative illustrant le chiffrement hybride RSA-2048 OAEP + AES-CTR et la gestion PEM.", "url": "https://ahmed-smail.me/Secure-Encryption-Tool/fr/", "codeRepository": "https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool", "inLanguage": "fr", "programmingLanguage": "Python", "author": {"@type": "Person", "@id": "https://ahmed-smail.me/#person", "name": "Ahmed Smaili", "alternateName": "احمد بن فتحي اسماعلي", "url": "https://ahmed-smail.me/", "sameAs": ["https://github.com/ahmedfsmaili2009-cmd", "https://www.linkedin.com/in/ahmedsmaili09/"]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Secure-Encryption-Tool", "description": "Utilitaire Python éducatif illustrant le chiffrement hybride RSA-2048 OAEP et AES-CTR.", "url": "https://ahmed-smail.me/Secure-Encryption-Tool/fr/", "codeRepository": "https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool", "inLanguage": "fr", "programmingLanguage": "Python", "author": {"@type": "Person", "@id": "https://ahmed-smail.me/#person", "name": "Ahmed Smaili", "alternateName": "احمد بن فتحي اسماعلي", "url": "https://ahmed-smail.me/", "sameAs": ["https://github.com/ahmedfsmaili2009-cmd", "https://www.linkedin.com/in/ahmedsmaili09/"]}}</script>
+  <noscript><style>.reveal-item{opacity:1!important;transform:none!important}#nav-toggle,#theme-toggle{display:none!important}</style></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#main">Aller au contenu principal</a>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
   <div class="owner-banner" role="region" aria-label="Author note">
-    <div class="container owner-banner-inner">
-      <span class="owner-banner-mark" dir="ltr">AS<span>.</span></span>
+    <div class="owner-banner-inner">
+      <span class="owner-banner-mark" aria-hidden="true" dir="ltr">AS<span>.</span></span>
       <span class="owner-banner-text">Bonjour, je m’appelle Ahmed. Voici l’un de mes projets.</span>
       <a class="owner-banner-link" href="https://ahmed-smail.me/fr/">Voir mon portfolio</a>
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./"><span class="brand-mark" dir="ltr">AS<span>.</span></span> <span class="ltr">Secure-Encryption-Tool</span></a>
-      <div class="header-controls">
-        <nav class="lang-nav" aria-label="Language">
-          <a class="lang-link" href="../">EN</a>
-          <a class="lang-link" href="../ar/">AR</a>
-          <a class="lang-link" href="../fr/" aria-current="page">FR</a>
-        </nav>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark</button>
+  <header class="site-header" id="site-header">
+    <div class="nav-container">
+      <a class="brand-logo" href="#hero">
+        <span class="brand-monogram" aria-hidden="true" dir="ltr">AS<span>.</span></span>
+        <span class="brand-text-wrap">
+          <span class="brand-name ltr-iso">Secure-Encryption-Tool</span>
+          <span class="brand-sub">CHIFFREMENT HYBRIDE · GUI</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#overview"><span class="nav-num">01</span>Aperçu</a></li>
+          <li><a class="nav-link" href="#pipeline"><span class="nav-num">02</span>Enveloppe</a></li>
+          <li><a class="nav-link" href="#arch"><span class="nav-num">03</span>Fichiers</a></li>
+          <li><a class="nav-link" href="#limits"><span class="nav-num">04</span>Limites</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <details class="languages">
+          <summary class="btn-theme-toggle" title="Langue" aria-label="Langue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M2.5 12h19"></path></svg>
+          </summary>
+          <div class="language-list">
+            <a href="../" hreflang="en">Anglais</a>
+            <a href="../ar/" hreflang="ar">Arabe</a>
+            <a href="./" hreflang="fr" aria-current="page">Français</a>
+          </div>
+        </details>
+        <button type="button" class="btn-theme-toggle" id="theme-toggle" aria-label="Changer le thème" aria-pressed="false" title="Changer le thème">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Afficher le menu">
+          <span class="sr-only">Afficher le menu</span>
+          <span class="hamburger-bar" aria-hidden="true"></span>
+          <span class="hamburger-bar" aria-hidden="true"></span>
+          <span class="hamburger-bar" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Utilitaire hybride · RSA-2048 &amp; AES-CTR</span>
-        <h1 class="ltr">Secure-Encryption-Tool</h1>
-        <p class="lead">Application Tkinter chiffrant fichiers ou dossiers via une clé AES-CTR encapsulée par RSA-2048 OAEP, avec import/export de clés PEM.</p>
-        <div class="cta-row">
-          
-          <a class="btn btn-primary" href="https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
-          <a class="btn btn-secondary" href="https://ahmed-smail.me/fr/">Voir mon portfolio</a>
+  <div class="ambient-geometry" id="ambient-geometry" aria-hidden="true"><canvas id="ambient-canvas" aria-hidden="true"></canvas></div>
+
+  <main id="main-content">
+    <section class="hero-section" id="hero">
+      <div class="hero-blueprint-bg" id="hero-blueprint-bg" aria-hidden="true"><canvas id="contours" aria-hidden="true"></canvas></div>
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <span class="project-hero-lead-eyebrow">CHIFFREMENT HYBRIDE · RSA-2048 &amp; AES-CTR</span>
+            <h1 class="project-hero-title">Secure-Encryption-Tool</h1>
+            <blockquote class="hero-bio-callout"><p>Chiffre des fichiers ou dossiers via une clé AES-CTR encapsulée par RSA-2048 OAEP, avec import/export PEM dans une interface Tkinter.</p></blockquote>
+            <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool" target="_blank" rel="noopener noreferrer">Code sur GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a></div>
+          </div>
+          <aside class="hero-aside" aria-label="Secure-Encryption-Tool interface">
+            <button type="button" class="hero-showcase-frame" data-shot-index="0" aria-label="Agrandir la capture · Secure-Encryption-Tool">
+              <div class="window-chrome">
+                <span class="window-dots" aria-hidden="true"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></span>
+                <span class="window-filename" dir="ltr">Secure Encryption Tool.py</span>
+                <span class="window-inspect">Agrandir la capture ↗</span>
+              </div>
+              <div class="window-viewport">
+                <img src="../assets/encryption-tool.png" alt="Utilitaire Tkinter à double panneau pour chiffrement hybride RSA-2048 OAEP et AES-CTR." width="1366" height="720">
+              </div>
+              <div class="hero-showcase-caption">Utilitaire Tkinter à double panneau pour chiffrement hybride RSA-2048 OAEP et AES-CTR.</div>
+            </button>
+          </aside>
         </div>
-        <figure class="hero-shot">
-          <img src="../assets/encryption-tool.png" alt="Utilitaire Tkinter à double panneau pour chiffrement hybride RSA-2048 OAEP et AES-CTR." width="1366" height="720">
-          <figcaption>Utilitaire Tkinter à double panneau pour chiffrement hybride RSA-2048 OAEP et AES-CTR.</figcaption>
-        </figure>
+
+        <div class="v4-stats-row">
+          <div class="metric-card bento-tile reveal-item"><div class="metric-top"><span class="metric-number ltr-iso">RSA-2048</span></div><h3 class="metric-label">Enveloppe</h3><p class="metric-desc">Protège la clé AES avec OAEP.</p></div>
+                <div class="metric-card bento-tile reveal-item"><div class="metric-top"><span class="metric-number ltr-iso">AES-CTR</span></div><h3 class="metric-label">Flux rapide</h3><p class="metric-desc">Chiffre sans padding de bloc.</p></div>
+                <div class="metric-card bento-tile reveal-item"><div class="metric-top"><span class="metric-number ltr-iso">.pem</span></div><h3 class="metric-label">Portabilité</h3><p class="metric-desc">Génère ou importe des paires de clés.</p></div>
+                <div class="metric-card bento-tile reveal-item"><div class="metric-top"><span class="metric-number ltr-iso">GUI</span></div><h3 class="metric-label">Sans terminal</h3><p class="metric-desc">Interface Tkinter pour fichiers et dossiers.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="ov-h">
-      <div class="container">
-        <h2 id="ov-h">Ce que fait l’application</h2>
-        <div class="grid-2"><div class="card"><h3>Enveloppe hybride</h3><p>Protège la clé symétrique par RSA-2048 OAEP ; les données volumineuses utilisent AES-CTR.</p></div>
-<div class="card"><h3>Fichiers et dossiers</h3><p>Traite un fichier unique ou une arborescence complète de dossiers.</p></div>
-<div class="card"><h3>Gestion PEM</h3><p>Génère ou importe des clés publiques/privées .pem depuis l’interface.</p></div>
-<div class="card"><h3>Envoi Telegram optionnel</h3><p>Envoi HTTPS vers un chat configuré par l’utilisateur via requests (service externe).</p></div></div>
-      </div>
-    </section>
-
-    
-    
-
-    <section class="section" aria-labelledby="st-h">
-      <div class="container">
-        <h2 id="st-h">Architecture et fichiers</h2>
-        <div class="table-wrap" role="region" aria-label="Architecture et fichiers" tabindex="0">
-          <table>
-            <thead><tr><th>Module / fichier</th><th>Rôle</th></tr></thead>
-            <tbody><tr><td><code>Secure Encryption Tool.py</code></td><td>Interface Tkinter, moteur hybride et gestionnaire PEM.</td></tr>
-<tr><td><code>requirements.txt</code></td><td>Dépendances (cryptography&gt;=41.0.0, requests&gt;=2.31.0).</td></tr>
-<tr><td><code>logo.png / logo.ico</code></td><td>Icônes de l’application.</td></tr></tbody>
-          </table>
+    <div class="dossier-shell" id="dossier-shell">
+      <aside class="dossier-index-rail" id="dossier-index-rail" aria-label="Section index">
+        <div class="rail-sticky-inner">
+          <div class="rail-header">
+            <span class="rail-kicker">INDEX DU PROJET</span>
+            <span class="rail-cohort">2027</span>
+          </div>
+          <nav class="rail-nav" aria-label="Sections">
+            <span class="rail-track" aria-hidden="true"><span class="rail-progress-fill" id="rail-progress-fill"></span></span>
+            <ul class="rail-list">
+              <li><a class="rail-link is-active" href="#overview" data-rail-target="overview"><span class="rail-num">01</span><span class="rail-text">Aperçu</span></a></li>
+              <li><a class="rail-link" href="#pipeline" data-rail-target="pipeline"><span class="rail-num">02</span><span class="rail-text">Enveloppe</span></a></li>
+              <li><a class="rail-link" href="#arch" data-rail-target="arch"><span class="rail-num">03</span><span class="rail-text">Fichiers</span></a></li>
+              <li><a class="rail-link" href="#limits" data-rail-target="limits"><span class="rail-num">04</span><span class="rail-text">Limites</span></a></li>
+            </ul>
+          </nav>
+          <div class="rail-footer-meta"><span dir="ltr">ahmed-smail.me</span></div>
         </div>
-        <h3 style="margin:1.35rem 0 .5rem;font-size:1rem;">Exécution locale</h3>
-        <pre><code>git clone https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool.git
+      </aside>
+      <div class="dossier-main-column">
+        <section class="section" id="overview" data-section-index="01"><div class="container"><div class="section-header"><div class="section-eyebrow"><span class="section-num">01</span><span class="section-tag">APERÇU</span></div><h2 class="section-title">Échange de clés hybride <em>sans ligne de commande</em></h2><p class="section-desc">Met en pratique la lecture/écriture binaire Python avec chiffrement asymétrique et symétrique.</p></div><div class="v4-grid-3"><article class="v4-card reveal-item"><span class="v4-card-kicker">DOSSIERS</span><h3>Traitement récursif</h3><p>Chiffre un fichier unique ou une arborescence.</p></article>
+<article class="v4-card reveal-item"><span class="v4-card-kicker">CLÉS PEM</span><h3>Import / export</h3><p>Crée des clés RSA-2048 ou charge des fichiers .pem.</p></article>
+<article class="v4-card reveal-item"><span class="v4-card-kicker">ENVOI OPTIONNEL</span><h3>Telegram Bot API</h3><p>Option HTTPS vers un chat configuré via requests.</p></article></div></div></section><section class="section" id="pipeline" data-section-index="02"><div class="container"><div class="section-header"><div class="section-eyebrow"><span class="section-num">02</span><span class="section-tag">ENVELOPPE</span></div><h2 class="section-title">Comment s’articulent <em>RSA et AES</em></h2><p class="section-desc">Architecture éducative à deux niveaux.</p></div><div class="v4-grid-2"><article class="v4-card reveal-item"><span class="v4-card-kicker">NIVEAU 01</span><h3>RSA-2048 OAEP</h3><p>Encapsule la clé symétrique sous la clé publique.</p></article>
+<article class="v4-card reveal-item"><span class="v4-card-kicker">NIVEAU 02</span><h3>AES-CTR</h3><p>Chiffre les octets de fichiers par blocs.</p></article>
+<article class="v4-card reveal-item"><span class="v4-card-kicker">NIVEAU 03</span><h3>Nettoyage</h3><p>Écrasement multiple des fichiers temporaires.</p></article></div></div></section><section class="section" id="arch" data-section-index="03"><div class="container"><div class="section-header"><div class="section-eyebrow"><span class="section-num">03</span><span class="section-tag">IMPLÉMENTATION</span></div><h2 class="section-title">Fichiers & <em>exécution locale</em></h2><p class="section-desc">Deux dépendances seulement dans requirements.txt.</p></div><div class="v4-table-wrap reveal-item"><table class="v4-table"><thead><tr><th>Fichier / module</th><th>Rôle</th></tr></thead><tbody><tr><td><code>Secure Encryption Tool.py</code></td><td>Interface Tkinter, moteur hybride et PEM.</td></tr>
+<tr><td><code>requirements.txt</code></td><td>cryptography&gt;=41.0.0 et requests&gt;=2.31.0.</td></tr>
+<tr><td><code>logo.png / logo.ico</code></td><td>Icônes.</td></tr></tbody></table></div><div class="v4-code-wrap reveal-item"><div class="v4-code-bar"><span>Exécution locale</span><span>shell</span></div><pre><code>git clone https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool.git
 cd Secure-Encryption-Tool
 pip install -r requirements.txt
-python &quot;Secure Encryption Tool.py&quot;</code></pre>
+python &quot;Secure Encryption Tool.py&quot;</code></pre></div></div></section><section class="section" id="limits" data-section-index="04"><div class="container"><div class="section-header"><div class="section-eyebrow"><span class="section-num">04</span><span class="section-tag">PRÉCAUTIONS</span></div><h2 class="section-title">Limites & <em>cours associé</em></h2></div><article class="v4-card reveal-item"><ul><li>Prototype éducatif non audité pour la production.</li>
+<li>AES-CTR assure la confidentialité mais pas l’authentification du texte chiffré.</li>
+<li>Python ne garantit pas l’effacement total en RAM et l’écrasement est limité sur SSD.</li>
+<li>L’envoi Telegram utilise un réseau externe : tester avec des données factices.</li></ul></article><div class="v4-cred-note reveal-item"><span>Lié à IBM Python for Data Science, AI &amp; Development (WIJRE81L7N2P).</span><a href="https://coursera.org/verify/WIJRE81L7N2P" target="_blank" rel="noopener noreferrer">Vérifier sur Coursera ↗</a></div></div></section>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="lm-h">
-      <div class="container">
-        <h2 id="lm-h">Périmètre et limites</h2>
-        <div class="card">
-          <ul><li>Prototype éducatif non audité pour la production.</li>
-<li>AES-CTR assure la confidentialité mais pas l’authentification du texte chiffré (contrairement à AES-GCM).</li>
-<li>La gestion mémoire de Python ne garantit pas l’effacement total en RAM et l’écrasement est limité sur SSD.</li>
-<li>L’envoi Telegram utilise un réseau externe : tester uniquement avec des données factices.</li></ul>
-        </div>
-        <h3 style="margin:1.35rem 0 .5rem;font-size:1rem;">Formation associée</h3>
-        <div class="notice">Lié au cours IBM Python for Data Science, AI &amp; Development (WIJRE81L7N2P). <a class="owner-banner-link" href="https://coursera.org/verify/WIJRE81L7N2P" target="_blank" rel="noopener noreferrer">Vérifier le certificat IBM sur Coursera</a></div>
-      </div>
-    </section>
+    </div>
   </main>
 
+  <div class="mobile-index" id="mobile-section-index" aria-label="Section index">
+    <button type="button" class="mobile-index-toggle" id="mobile-index-toggle" aria-expanded="false" aria-controls="mobile-index-panel" aria-label="Afficher l’index">
+      <span class="mobile-index-num" id="mobile-index-num">01</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <nav class="mobile-index-panel" id="mobile-index-panel" aria-label="Sections" hidden>
+      <div class="mobile-index-head"><span>INDEX DU PROJET</span><span>2027</span></div>
+      <ul class="mobile-index-list">
+        <li><a class="mobile-index-link is-active" href="#overview" data-rail-target="overview"><span class="rail-num">01</span><span>Aperçu</span></a></li>
+        <li><a class="mobile-index-link" href="#pipeline" data-rail-target="pipeline"><span class="rail-num">02</span><span>Enveloppe</span></a></li>
+        <li><a class="mobile-index-link" href="#arch" data-rail-target="arch"><span class="rail-num">03</span><span>Fichiers</span></a></li>
+        <li><a class="mobile-index-link" href="#limits" data-rail-target="limits"><span class="rail-num">04</span><span>Limites</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
   <footer class="site-footer">
-    <div class="container footer-row">
-      <span>Projet éducatif indépendant par Ahmed Smaili.</span>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://ahmed-smail.me/fr/">Portfolio</a>
-        <a href="https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/ahmedsmaili09/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="container">
+      <div class="v4-colophon-row">
+        <div>
+          <div class="v4-colophon-title"><span class="v4-colophon-mark">Ahmed Smaili</span><span>· Projet indépendant</span></div>
+          <p class="v4-colophon-sub">Lycée du roi Abdallah · Informatique et ingénierie · 2027</p>
+        </div>
+        <nav class="v4-colophon-links" aria-label="Footer">
+          <a href="https://ahmed-smail.me/fr/">Portfolio</a>
+          <a href="https://github.com/ahmedfsmaili2009-cmd/Secure-Encryption-Tool" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ahmedsmaili09/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="#hero">Haut de page ↑</a>
+        </nav>
+      </div>
+      <nav class="footer-projects-nav" aria-label="Sites de mes projets">
+        <p class="footer-projects-label">Sites de mes projets</p>
+        <ul class="footer-projects-list">
+          <li><a href="https://ahmed-smail.me/AegisMCP/fr/" dir="ltr">AegisMCP</a></li>
+          <li><a href="https://ahmed-smail.me/SecureVault-IEE/fr/" dir="ltr">SecureVault-IEE</a></li>
+          <li><a href="https://ahmed-smail.me/OmniVault-AI-Enterprise/fr/" dir="ltr">OmniVault-AI-Enterprise</a></li>
+          <li><a href="https://ahmed-smail.me/Secure-Encryption-Tool/fr/" dir="ltr" aria-current="page">Secure-Encryption-Tool</a></li>
+          <li><a href="https://ahmed-smail.me/Store-Sales-Retention-System/fr/" dir="ltr">StoreSalesDeck</a></li>
+        </ul>
       </nav>
     </div>
   </footer>
-  <script src="../assets/app.js" defer></script>
+
+  <div class="modal-backdrop" id="shot-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="shot-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="shot-modal-kicker" dir="ltr"></div>
+          <h3 class="modal-title" id="shot-modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="shot-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-certificate-image" id="shot-modal-img" src="" alt="">
+        <p id="shot-modal-cap" style="font-size:.93rem;color:var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <div class="gallery-step" id="shot-step" hidden>
+          <button type="button" class="btn btn-secondary btn-sm" id="shot-prev">Précédent</button>
+          <span id="shot-count">1 / 1</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="shot-next">Suivant</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('shot-close').click()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="gallery-data" type="application/json">[{"src": "../assets/encryption-tool.png", "file": "Secure Encryption Tool.py", "title": "Interface Secure-Encryption-Tool", "desc": "Chiffrement hybride et gestion de clés PEM."}]</script>
+  <script src="../assets/main.js" defer></script>
 </body>
 </html>
